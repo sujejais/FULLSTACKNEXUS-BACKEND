@@ -22,5 +22,7 @@ app.use(
 );
 
 
+// Global error handler (must be after routes)
+app.use(require('./src/middleware/errorMiddleware'));
 
 app.listen(5000, () => console.log("Server running"));

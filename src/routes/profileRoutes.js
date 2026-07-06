@@ -10,6 +10,9 @@ const authMiddleware = require(
   '../middleware/authMiddleware',
 );
 
+const validationMiddleware = require('../middleware/validationMiddleware');
+const { updateProfileValidation } = require('../validation/profileValidation');
+
 const {
   updateProfile,
   getProfile,
@@ -24,10 +27,13 @@ router.get(
   getProfile,
 );
 
+// For multipart form-data, run multer before validation so `req.body` is available
 router.put(
   '/',
   authMiddleware,
   upload.single('image'),
+  updateProfileValidation,
+  validationMiddleware,
   updateProfile,
 );
 
