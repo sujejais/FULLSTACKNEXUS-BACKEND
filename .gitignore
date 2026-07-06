@@ -15,3 +15,8 @@ serviceAccountKey.json
 .idea/
 .DS_Store
 Thumbs.db
+firebase-key.json
+firebase*.json
+serviceAccountKey.json
+.env
+.env.*
